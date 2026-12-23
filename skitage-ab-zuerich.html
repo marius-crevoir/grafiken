@@ -6,55 +6,61 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>Von Zürich HB bis zur Talstation</title>
+<link rel="stylesheet" href="so/grafiken.css">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#112f43;background:#fff;font:16px/1.3 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
-article{max-width:780px;padding:13px clamp(8px,2.7vw,22px) 6px;margin:auto;border-top:3px solid #163a50}
-h1,p,figure{margin:0}h1{font:bold clamp(22px,4.6vw,32px)/1.07 Georgia,serif;letter-spacing:-.4px}
-.intro{font-size:clamp(14px,2.3vw,16px);color:#395365;margin:8px 0 11px}
-figure{background:#f1f6f8;position:relative}
-svg{display:block;width:100%;margin:auto;max-width:420px;font:700 14px Arial,sans-serif;fill:#143a51}
-.map-note{position:absolute;bottom:3px;left:6px;color:#516673;font-size:10px}
-.stop{stroke:#497f9a;stroke-width:2.5;fill:white}
-.leg{fill:none;stroke:#84a9bb;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.leg.on{stroke:#be3d25;stroke-width:4.7}
-.bus{stroke-dasharray:5 6}.place{cursor:pointer}.place.on text{fill:#a5301b}.place.on .stop{stroke:#b9351c;fill:#b9351c}
-.small{font-weight:400;font-size:12px}
-.list{margin:8px 0 0}
+figure{background:var(--panel);position:relative}
+svg{display:block;width:100%;margin:auto;max-width:408px;font:700 13.5px var(--sans);fill:var(--ink)}
+.map-note{position:absolute;bottom:4px;left:6px;color:var(--muted);font-size:10px}
+.stop{stroke:var(--blue);stroke-width:2.4;fill:white}
+.leg{fill:none;stroke:var(--quiet);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.leg.on{stroke:var(--red);stroke-width:4.7}
+.bus{stroke-dasharray:5 6}
+.place{cursor:pointer}
+.place.on text{fill:#b42318}
+.place.on .stop{stroke:var(--red);fill:var(--red)}
+.small{font-weight:400;font-size:12px;fill:var(--muted)}
+.list{margin:7px 0 0}
 .grid{display:grid;grid-template-columns:1fr 24% 31%;text-align:right;align-items:center;width:100%;padding:0 10px}
-.grid span:first-child{text-align:left}.head{font-size:13px;color:#385364;padding-block:4px;font-weight:bold}
-button{color:#103045;cursor:pointer;background:white;font:inherit;font-size:clamp(14px,2.5vw,17px);border:0;border-top:1px solid #d5e0e5;min-height:44px}
-button span:first-child{font-weight:600}button span:last-child{font-weight:bold}
-button:hover{background:#f0f5f7}button[aria-pressed=true]{color:#a52c18;background:#fff1ec;box-shadow:inset 4px 0 #be3d25}
-button:focus-visible{outline:2px solid #143a51;outline-offset:-2px}
-aside{background:#f0f6f8;padding:11px 12px;font-size:clamp(13px,2.1vw,15px);line-height:1.4}
-h2{font-size:1.12em;margin:0 0 3px}aside b{display:inline-block;width:3.9em}
-footer{font-size:12px;color:#425b6a;line-height:1.35;margin-top:10px}
-footer p+p{margin-top:5px}a{color:inherit;text-underline-offset:2px}
-@media(max-width:370px){.grid{padding:0 7px}.head{font-size:11.5px}aside{padding:9px 7px;font-size:12.5px}footer{font-size:11.5px}article{padding-top:10px}}
-@media(min-width:620px){figure{display:flex;align-items:center}footer{font-size:13px}}
-@media(min-width:620px) and (max-height:660px){.list{margin:0}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid{padding:0 8px}button{font-size:15px}aside{margin-top:10px}}
+.grid span:first-child{text-align:left}
+.head{font-size:13px;color:var(--muted);padding-block:5px;font-weight:700}
+button{color:var(--ink);cursor:pointer;background:white;font:inherit;font-size:clamp(14px,2.45vw,16px);border:0;border-top:1px solid var(--line);min-height:44px}
+button span:first-child,button span:last-child{font-weight:700}
+button:hover{background:var(--panel)}
+button[aria-pressed=true]{color:white;background:var(--blue);box-shadow:inset 4px 0 var(--red)}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+button[aria-pressed=true]:focus-visible{outline-color:white}
+aside{font-size:clamp(13px,2.1vw,15px);line-height:1.35;border:0}
+h2{font-size:1.14em;margin:0 0 2px;color:var(--blue)}
+aside b{display:inline-block;width:4.2em}
+#via{margin-bottom:5px;color:var(--muted)}
+.method{font-size:12px;line-height:1.35;margin-top:10px;color:var(--muted)}
+footer{margin-top:8px;padding-top:6px}
+@media(max-width:440px){.grid{padding:0 7px}.head{font-size:11.5px}aside{padding:8px 7px;font-size:12.5px}.method{font-size:11.5px}h1{font-size:clamp(20px,6.1vw,24px)}}
+@media(max-width:360px){aside b{width:4em}aside{font-size:12px}.lead{font-size:13px}.grid{padding:0 6px}}
+@media(max-width:600px){svg{max-width:380px}}
+@media(max-width:330px){.grid{grid-template-columns:42% 24% 34%}.head{font-size:11px}aside b{width:3.7em}}
+@media(min-width:620px) and (max-height:660px){.list{margin:0}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{display:flex;align-items:center}.grid{padding:0 8px}button{font-size:15px}aside{margin-top:10px}}
 </style>
 </head>
 <body>
 <article>
 <h1>Von Zürich HB bis zur Talstation</h1>
-<p class="intro">Reisezeit mit dem ÖV im Winter 2026/27. Wählen Sie ein Ziel, um die Verbindungen zu sehen.</p>
+<p class="lead">Wie lange bist du mit dem ÖV unterwegs? Wähle ein Skigebiet aus.</p>
 <section>
 <figure aria-label="Schematischer Streckenplan">
 <svg viewBox="0 0 360 184" role="img" aria-label="Schematische Bahn- und Buslinien ab Zürich. Über Chur geht es nach Flims und auf die Lenzerheide, über Landquart nach Davos und St. Moritz. Der Flumserberg ist über Unterterzen erreichbar.">
-<path fill="#d0e7f0" d="M25 42q10 21 24 22l14 3 19 9 13-4-10-4-12 1-10-7-13-5-14-6Z M109 44l22 4 25-2 2 4-24 4-27-5Z"/>
-<g fill="#e1ebef"><path d="M191 45l18-20 8 6 16-21 17 23 8-7 21 19Z M5 91l24-27 12 16 11-7 19 18Z M173 142l21-27 8 11 8-7 17 23Z"/></g>
-<g fill="white"><path d="M223 23l10-13 12 16-10-5-3 5-2-5Z M20 75l9-11 8 10-7-2-3 4-2-4Z"/></g>
-<path class="leg on" data-r="01234" d="M25 35H133"/>
-<path class="leg on" data-r="1234" d="M133 35L177 79"/>
+<path fill="#c9deed" d="M25 42q10 21 24 22l14 3 19 9 13-4-10-4-12 1-10-7-13-5-14-6Z M109 44l22 4 25-2 2 4-24 4-27-5Z"/>
+
+<path class="leg on" data-r="01234" d="M25 35H144"/>
+<path class="leg on" data-r="1234" d="M144 35H146L177 66V79"/>
 <path class="leg" data-r="12" d="M177 79L143 113"/>
 <path class="leg bus" data-r="1" d="M143 113H59"/>
 <path class="leg bus" data-r="2" d="M143 113V149"/>
 <path class="leg on" data-r="34" d="M177 79H285"/>
 <path class="leg" data-r="3" d="M285 79L256 108"/>
 <path class="leg on" data-r="4" d="M285 79L326 120V150"/>
-<circle cx="25" cy="35" r="6" fill="#112f43"/><text x="12" y="23">Zürich HB</text>
-<g class="place" data-i="0"><circle class="stop" cx="133" cy="35" r="5"/><text x="133" y="23" text-anchor="middle">Flumserberg</text></g>
+<circle cx="25" cy="35" r="6" fill="#004070"/><text x="9" y="23">Zürich HB</text>
+<g class="place" data-i="0"><circle class="stop" cx="144" cy="35" r="5"/><text x="144" y="23" text-anchor="middle">Flumserberg</text></g>
 <g class="small"><circle class="stop" cx="177" cy="79" r="4"/><text x="169" y="84" text-anchor="end">Landquart</text>
 <circle class="stop" cx="143" cy="113" r="4"/><text x="153" y="117">Chur</text>
 <circle class="stop" cx="285" cy="79" r="4"/><text x="285" y="68" text-anchor="middle">Klosters</text></g>
@@ -80,9 +86,8 @@ footer p+p{margin-top:5px}a{color:inherit;text-underline-offset:2px}
 <p><b>Hin</b><span id="out">06.07 Zürich HB → 09.12 St. Moritz</span></p>
 <p><b>Zurück</b><span id="back">16.47 St. Moritz → 19.53 Zürich HB</span></p>
 </aside>
-<footer>
-<p>Beispiele aus dem Jahresfahrplan 2027. Inklusive Umsteigen und geschätztem Fussweg je Richtung (5 Min., St. Moritz 15 Min.). Uhrzeiten ab und bis Haltestelle. Ohne Bergfahrt und Aufenthalt.</p>
-<p>Fahrplanfelder von öv-info.ch: <a href="https://widgets.oev-info.ch/publikation/jahresfpl/900.pdf" target="_blank" rel="noopener">900</a> · <a href="https://widgets.oev-info.ch/publikation/jahresfpl/910.pdf" target="_blank" rel="noopener">910</a> · <a href="https://widgets.oev-info.ch/publikation/jahresfpl/90.081.pdf" target="_blank" rel="noopener">90.081</a> · <a href="https://widgets.oev-info.ch/publikation/jahresfpl/90.182.pdf" target="_blank" rel="noopener">90.182</a></p>
+<p class="method">Winter 2026/27. Reisezeiten inklusive Umsteigen und Fussweg (geschätzt 5 Min. pro Weg, in St. Moritz 15 Min.). Uhrzeiten ab und bis Haltestelle. Ohne Bergfahrt und Aufenthalt.</p>
+<footer><span>Quelle: öv-info.ch · <a href="https://widgets.oev-info.ch/publikation/jahresfpl/900.pdf" target="_blank" rel="noopener">900</a> · <a href="https://widgets.oev-info.ch/publikation/jahresfpl/910.pdf" target="_blank" rel="noopener">910</a> · <a href="https://widgets.oev-info.ch/publikation/jahresfpl/90.081.pdf" target="_blank" rel="noopener">90.081</a> · <a href="https://widgets.oev-info.ch/publikation/jahresfpl/90.182.pdf" target="_blank" rel="noopener">90.182</a></span><b>Grafik: Südostschweiz</b>
 </footer>
 </article>
 <script>

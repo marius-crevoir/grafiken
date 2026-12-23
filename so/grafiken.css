@@ -1,0 +1,26 @@
+/* Shared editorial styles. Inter (Latin subset), SIL OFL 1.1, see OFL.txt. */
+@font-face{font-family:Inter;src:url("inter-regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url("inter-bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:swissTime;src:local("SwissTime Black"),local("Swiss Time Black");font-weight:900}
+:root{
+ --blue:#004070; --ink:#111927; --red:#d92d20; --muted:#475467;
+ --line:#d0d5dd; --panel:#f2f6fa; --light:#e4ebf2; --quiet:#789bb6;
+ --sans:Inter,Helvetica,Arial,Verdana,sans-serif;
+ --serif:swissTime,"Times New Roman",Times,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:white;font:400 16px/1.35 var(--sans);font-variant-numeric:tabular-nums}
+article{max-width:780px;padding:13px clamp(8px,2.4vw,18px) 6px;margin:auto;border-top:3px solid var(--blue)}
+h1,figure,p,h2{margin:0}
+h1{font:900 clamp(23px,5.15vw,30px)/1.07 var(--serif);letter-spacing:-.45px;text-wrap:balance}
+.lead{font-size:clamp(14px,2.45vw,16px);color:var(--muted);margin:8px 0 12px}
+aside{background:var(--panel);padding:10px 13px;border-left:3px solid var(--blue)}
+footer{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:3px 12px;color:var(--muted);font-size:12px;line-height:1.35}
+footer b{font-weight:700;color:var(--blue)}
+a{color:inherit;text-underline-offset:2px}
+a:hover,a:focus-visible{color:var(--blue)}
+@media(max-width:400px){
+ article{padding-top:10px}
+ footer{margin-top:9px;padding-top:6px;font-size:11.5px}
+ aside{padding:9px}
+}
